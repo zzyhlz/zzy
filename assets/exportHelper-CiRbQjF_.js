@@ -1,0 +1,3 @@
+import{u,a as d}from"./xlsx-Cst39E-m.js";function h(t,s,o){const e=o.map(n=>n.label).join(","),r=s.map(n=>o.map(p=>{let i=n[p.prop];i==null&&(i="");const c=String(i);return c.includes(",")||c.includes('"')||c.includes(`
+`)?`"${c.replace(/"/g,'""')}"`:c}).join(",")),l="\uFEFF",a=new Blob([l+[e,...r].join(`
+`)],{type:"text/csv;charset=utf-8;"});b(a,t.endsWith(".csv")?t:`${t}.csv`)}function w(t,s,o,e){const r=[e.map(n=>n.label),...s.map(n=>e.map(p=>n[p.prop]))],l=u.aoa_to_sheet(r),a=u.book_new();u.book_append_sheet(a,l,o||"Sheet1"),d(a,t.endsWith(".xlsx")?t:`${t}.xlsx`)}function b(t,s){const o=URL.createObjectURL(t),e=document.createElement("a");e.href=o,e.download=s,e.click(),URL.revokeObjectURL(o)}export{w as a,h as e};
